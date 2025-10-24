@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Spinning Wheel – Bootstrap Edition</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container py-4">
+    <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+      <h1 class="h2 fw-bold m-0">Spinning Wheel</h1>
+      <button id="themeToggle" class="btn btn-outline-secondary d-flex align-items-center gap-2" type="button" aria-label="Toggle theme">
+        <span id="themeIcon" aria-hidden="true">🌙</span><span class="fw-semibold">Theme</span>
+      </button>
+    </div>
+
+    <p class="text-muted mb-4">
+      Add names on the side (max 10; default <em>“Spin again!”</em> is pinned), then hit <strong>Spin</strong>.
+      Confetti fires when a real name is picked; shimmer plays for “Spin again!”.
+    </p>
+
+    <div class="row g-3">
+      <!-- Wheel -->
+      <div class="col-lg-7">
+        <section class="card shadow-sm h-100">
+          <div class="card-body">
+            <div class="wheel-wrap mx-auto">
+              <div class="pointer" aria-hidden="true"></div>
+              <canvas id="wheel" aria-label="Spinning selection wheel"></canvas>
+              <div class="center-cap" aria-hidden="true"></div>
+
+              <!-- Centered Spin button -->
+              <button id="spinBtn" class="spin-btn btn btn-warning fw-bold text-uppercase" type="button" aria-label="Spin the wheel">Spin</button>
+            </div>
+
+            <div id="result" class="result text-center mt-3" aria-live="polite"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- List -->
+      <div class="col-lg-5">
+        <section class="card shadow-sm h-100">
+          <div class="card-body">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <h2 class="h6 fw-bold m-0">People / Options</h2>
+              <div class="d-flex align-items-center gap-2">
+                <button id="addRow" class="btn btn-outline-primary btn-sm" type="button">+ Add row</button>
+                <span id="capMsg" class="text-muted small" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <!-- Entries container -->
+            <div id="rows" class="vstack gap-2" aria-label="Editable list of names" style="max-height:62vh; overflow:auto;"></div>
+
+            <div class="text-center text-muted small mt-2">
+              Press <kbd>Enter</kbd> or <kbd>Space</kbd> to spin (unless typing).
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Overlays -->
+  <div id="shimmer" class="shimmer" aria-hidden="true"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <!-- Bootstrap Bundle (optional, for completeness even though we’re not using JS components here) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
